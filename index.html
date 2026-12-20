@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LakersTech | Modern Web & System Development Solutions</title>
+
+    <!-- Favicon Integration -->
+    <link rel="icon" type="image/png" href="image/logo2.jpg">
+
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome 6 Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS Palette & UI Customizations -->
+    <style>
+        :root {
+            --brand-primary: #1C2459;
+            --brand-primary-light: #2A3680;
+            --brand-accent: #F5FF67;
+            --brand-accent-dark: #D3DC11;
+            --bg-bright: #F8F9FA;
+            --text-main: #1C2459;
+            --text-muted: #5C6584;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-bright);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* Color Utility Helper Classes */
+        .bg-brand-primary { background-color: var(--brand-primary) !important; }
+        .bg-brand-accent { background-color: var(--brand-accent) !important; }
+        .text-brand-primary { color: var(--brand-primary) !important; }
+        .text-brand-accent { color: var(--brand-accent) !important; }
+        
+        /* Buttons */
+        .btn-brand-accent {
+            background-color: var(--brand-accent);
+            color: #1C2459;
+            font-weight: 700;
+            border: none;
+            transition: all 0.2s ease;
+        }
+        .btn-brand-accent:hover {
+            background-color: var(--brand-accent-dark);
+            color: #1C2459;
+            transform: translateY(-2px);
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: #ffffff;
+            font-weight: 700;
+            border: none;
+            transition: all 0.2s ease;
+        }
+        .btn-whatsapp:hover {
+            background-color: #1DA851;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* Floating WhatsApp Button */
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 1050;
+            background-color: #25D366;
+            color: #ffffff;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+            text-decoration: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .floating-whatsapp:hover {
+            transform: scale(1.1);
+            color: #ffffff;
+            box-shadow: 0 12px 28px rgba(37, 211, 102, 0.5);
+        }
+
+        /* Navbar Sizing & Clean Centered Vertical Positioning */
+        .navbar.custom-nav-sizing {
+            padding-top: 0.5rem !important;
+            padding-bottom: 0.5rem !important;
+            min-height: 75px;
+        }
+        .navbar.custom-nav-sizing .navbar-brand img {
+            width: 45px !important;
+            height: 45px !important;
+        }
+        .navbar.custom-nav-sizing .navbar-nav .nav-link {
+            padding-top: 0.75rem !important;
+            padding-bottom: 0.75rem !important;
+        }
+
+        /* Animated Nav-Links Styling */
+        .navbar-nav .nav-link {
+            position: relative;
+            transition: color 0.3s ease, transform 0.2s ease;
+        }
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 4px;
+            left: 50%;
+            background-color: var(--brand-primary);
+            transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+            transform: translateX(-50%);
+        }
+        .navbar-nav .nav-link:hover {
+            color: var(--brand-primary-light) !important;
+            transform: translateY(-1px);
+        }
+        .navbar-nav .nav-link:hover::after {
+            width: 70%;
+        }
+
+        /* Partial Offcanvas Width Override */
+        @media (max-width: 991.98px) {
+            .offcanvas.offcanvas-end {
+                width: 80% !important;
+                max-width: 300px !important;
+            }
+        }
+
+        /* Desktop Hover Mega-Menu */
+        @media (min-width: 992px) {
+            .navbar .dropdown-menu {
+                border: none;
+                border-top: 4px solid var(--brand-accent);
+                box-shadow: 0 15px 30px rgba(28, 36, 89, 0.15);
+                display: block;
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(15px);
+                transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+            }
+            .navbar .dropdown:hover .dropdown-menu,
+            .navbar .dropdown-menu.show {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+            }
+            .mega-menu-full {
+                position: absolute;
+                left: 0;
+                right: 0;
+                width: 100vw;
+                margin-left: calc(-50vw + 50%);
+                padding: 2rem;
+                background: #ffffff;
+                border-radius: 0 0 16px 16px;
+            }
+        }
+
+        /* Hero Carousel Overlay Styling */
+        .hero-section {
+            position: relative;
+            min-height: 85vh;
+            overflow: hidden;
+        }
+
+        .hero-carousel {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .hero-carousel .carousel-item {
+            height: 100%;
+            min-height: 85vh;
+        }
+
+        .hero-carousel .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.85);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(68, 74, 116, 0.82) 0%, rgba(42, 52, 109, 0.75) 100%);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+        }
+
+        /* Custom Card Enhancements */
+        .niche-card {
+            border: 1px solid rgba(28, 36, 89, 0.1);
+            border-radius: 16px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .niche-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(28, 36, 89, 0.12) !important;
+            border-color: var(--brand-primary);
+        }
+
+        .icon-box {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        /* Mobile Optimization (2 per row on small screens) */
+        @media (max-width: 576px) {
+            .mobile-card-compact {
+                padding: 0.85rem !important;
+            }
+            .mobile-card-compact h3, 
+            .mobile-card-compact h4 {
+                font-size: 0.95rem !important;
+            }
+            .mobile-card-compact p {
+                font-size: 0.75rem !important;
+                margin-bottom: 0.5rem !important;
+            }
+            .mobile-card-compact .icon-box {
+                width: 38px;
+                height: 38px;
+                font-size: 18px;
+                margin-bottom: 0.5rem !important;
+            }
+            .mobile-card-compact ul {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Header -->
+    <nav class="navbar navbar-expand-lg sticky-top bg-white shadow-sm custom-nav-sizing">
+        <div class="container d-flex align-items-center justify-content-between">
+            <!-- Brand Logo Image -->
+            <a class="navbar-brand d-flex align-items-center gap-2 m-0" href="#">
+                <img src="image/logo2.jpg" alt="LakersTech Logo" style="object-fit: contain;" class="rounded-3">
+                <span class="fw-bold fs-4 text-brand-primary tracking-tight">Lakers<span class="text-warning">Tech</span></span>
+            </a>
+
+            <div class="d-flex align-items-center gap-2 order-lg-3">
+                <a href="https://wa.me/254705018954?text=Hello%20LakersTech%20Team,%20I'd%20like%20a%20free%20quote." target="_blank" class="btn btn-whatsapp rounded-pill px-3 py-2 d-inline-flex align-items-center gap-2 text-decoration-none">
+                    <i class="fa-brands fa-whatsapp fs-5"></i>
+                    <span class="d-none d-sm-inline">Chat on Whatsapp</span>
+                </a>
+                <!-- Mobile Hamburger Toggler triggers the Offcanvas -->
+                <button class="navbar-toggler border-0 shadow-none d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileOffcanvasNav" aria-controls="mobileOffcanvasNav">
+                    <i class="fa-solid fa-bars fs-3 text-brand-primary"></i>
+                </button>
+            </div>
+
+            <!-- Desktop Navigation Links -->
+            <div class="collapse navbar-collapse d-none d-lg-flex justify-content-center order-lg-2" id="navbarNav">
+                <ul class="navbar-nav fw-semibold align-items-center">
+                    <li class="nav-item"><a class="nav-link px-3 text-brand-primary" href="#home">Home</a></li>
+                    
+                    <!-- Desktop Mega-Menu Dropdown -->
+                    <li class="nav-item dropdown position-static">
+                        <a class="nav-link px-3 text-brand-primary dropdown-toggle" href="#services" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Services
+                        </a>
+                        <div class="dropdown-menu mega-menu-full shadow-lg border-0">
+                            <div class="container">
+                                <div class="row g-4">
+                                    <div class="col-md-4">
+                                        <div class="d-flex gap-3">
+                                            <i class="fa-solid fa-palette fs-3 text-brand-primary"></i>
+                                            <div>
+                                                <h6 class="fw-bold mb-1 text-brand-primary">Web Design & Prototyping</h6>
+                                                <p class="small text-muted mb-0">High-converting mobile UI/UX layouts and visual branding.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="d-flex gap-3">
+                                            <i class="fa-solid fa-code fs-3 text-brand-primary"></i>
+                                            <div>
+                                                <h6 class="fw-bold mb-1 text-brand-primary">Full-Stack Development</h6>
+                                                <p class="small text-muted mb-0">Custom web applications with M-Pesa & API payment systems.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="d-flex gap-3">
+                                            <i class="fa-solid fa-magnifying-glass-chart fs-3 text-brand-primary"></i>
+                                            <div>
+                                                <h6 class="fw-bold mb-1 text-brand-primary">SEO & Ranking</h6>
+                                                <p class="small text-muted mb-0">Google Search Console indexing and local SEO optimization.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 border-top pt-3">
+                                        <div class="d-flex gap-3">
+                                            <i class="fa-solid fa-server fs-3 text-brand-primary"></i>
+                                            <div>
+                                                <h6 class="fw-bold mb-1 text-brand-primary">High-Performance Scaling</h6>
+                                                <p class="small text-muted mb-0">Cloud architecture, load balancing & speed optimization.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 border-top pt-3">
+                                        <div class="d-flex gap-3">
+                                            <i class="fa-solid fa-screwdriver-wrench fs-3 text-brand-primary"></i>
+                                            <div>
+                                                <h6 class="fw-bold mb-1 text-brand-primary">System Maintenance & Support</h6>
+                                                <p class="small text-muted mb-0">Security patches, routine cloud backups, and bug fixes.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="nav-item"><a class="nav-link px-3 text-brand-primary" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 text-brand-primary" href="contact.html">Contact Us</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 text-brand-primary" href="legal.html">Legal & Terms</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Partial Offcanvas Menu -->
+    <div class="offcanvas offcanvas-end d-lg-none" tabindex="-1" id="mobileOffcanvasNav" aria-labelledby="mobileOffcanvasNavLabel">
+        <div class="offcanvas-header border-bottom">
+            <h5 class="offcanvas-title fw-bold text-brand-primary fs-6 d-flex align-items-center" id="mobileOffcanvasNavLabel">
+                <img src="image/logo2.jpg" alt="Logo" style="width: 28px; height: 28px; object-fit: contain;" class="me-2 rounded-2"> LakersTech Menu
+            </h5>
+            <button type="button" class="btn-close shadow-none" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="navbar-nav fw-semibold">
+                <li class="nav-item mb-2">
+                    <a class="nav-link px-3 text-brand-primary rounded-3" href="#home" data-bs-dismiss="offcanvas">Home</a>
+                </li>
+                
+                <!-- Mobile Click-to-Expand Capabilities -->
+                <li class="nav-item mb-2">
+                    <a class="nav-link px-3 text-brand-primary d-flex justify-content-between align-items-center rounded-3 bg-light" data-bs-toggle="collapse" href="#mobileCapabilitiesCollapse" role="button" aria-expanded="false" aria-controls="mobileCapabilitiesCollapse">
+                        <span><i class="fa-solid fa-layer-group me-2"></i> Services</span>
+                        <i class="fa-solid fa-chevron-down small text-muted"></i>
+                    </a>
+                    <div class="collapse ps-2 py-1" id="mobileCapabilitiesCollapse">
+                        <div class="d-flex flex-column gap-2 py-2 border-start border-2 border-primary ps-2 ms-1">
+                            <a href="#services" class="text-decoration-none text-muted small d-flex gap-2 align-items-center py-1" data-bs-dismiss="offcanvas">
+                                <i class="fa-solid fa-palette text-brand-primary"></i> Web Design
+                            </a>
+                            <a href="#services" class="text-decoration-none text-muted small d-flex gap-2 align-items-center py-1" data-bs-dismiss="offcanvas">
+                                <i class="fa-solid fa-code text-brand-primary"></i> Full-Stack Dev
+                            </a>
+                            <a href="#services" class="text-decoration-none text-muted small d-flex gap-2 align-items-center py-1" data-bs-dismiss="offcanvas">
+                                <i class="fa-solid fa-magnifying-glass-chart text-brand-primary"></i> SEO & Ranking
+                            </a>
+                            <a href="#services" class="text-decoration-none text-muted small d-flex gap-2 align-items-center py-1" data-bs-dismiss="offcanvas">
+                                <i class="fa-solid fa-screwdriver-wrench text-brand-primary"></i> Maintenance
+                            </a>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="nav-item mb-2">
+                    <a class="nav-link px-3 text-brand-primary rounded-3" href="about.html" data-bs-dismiss="offcanvas">About Us</a>
+                </li>
+                <li class="nav-item mb-2">
+                    <a class="nav-link px-3 text-brand-primary rounded-3" href="contact.html" data-bs-dismiss="offcanvas">Contact Us</a>
+                </li>
+                <li class="nav-item mb-3">
+                    <a class="nav-link px-3 text-brand-primary rounded-3" href="legal.html" data-bs-dismiss="offcanvas">Legal & Terms</a>
+                </li>
+            </ul>
+
+            <div class="mt-4 pt-4 border-top">
+                <a href="https://wa.me/254705018954?text=Hello%20LakersTech%20Team,%20I'd%20like%20a%20free%20quote." target="_blank" class="btn btn-whatsapp w-100 rounded-pill py-2 d-flex align-items-center justify-content-center gap-2 text-decoration-none small">
+                    <i class="fa-brands fa-whatsapp fs-5"></i>
+                    <span>Chat on WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section with Background Carousel -->
+    <section id="home" class="hero-section d-flex align-items-center text-white py-5">
+        <div id="heroCarousel" class="carousel slide carousel-fade hero-carousel" data-bs-ride="carousel" data-bs-interval="4000">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="image/pro1.jpg" alt="Software Engineering Team">
+                </div>
+                <div class="carousel-item">
+                    <img src="image/pro2.jpg" alt="Web Development & Prototyping">
+                </div>
+                <div class="carousel-item">
+                    <img src="image/pro3.jpg" alt="Data & SEO Analytics">
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-overlay"></div>
+
+        <div class="container py-md-5 hero-content">
+            <div class="row align-items-center gy-5">
+                <div class="col-lg-7">
+                    <div class="badge bg-brand-accent text-dark px-3 py-2 rounded-pill fw-bold mb-3 d-inline-flex align-items-center gap-2">
+                        <i class="fa-solid fa-bolt text-dark"></i> Custom Software Solutions
+                    </div>
+                    <h1 class="display-4 fw-extrabold mb-4 lh-tight">
+                        Transform Your Business With Custom and Modern <span class="text-brand-accent">Web Systems.</span>
+                    </h1>
+                    <p class="lead text-light opacity-90 mb-4 fs-5">
+                       Get custom, scalable software designed specifically for your business. Turn your vision into a high-performance system today, with zero upfront risk.
+                    </p>
+                    
+                    <div class="d-flex flex-wrap gap-3 mb-4">
+                        <a href="https://wa.me/254705018954?text=Hi%20LakersTech,%20I'd%20like%20to%20discuss%20a%20project." target="_blank" class="btn btn-whatsapp btn-lg rounded-pill px-4 py-3 d-inline-flex align-items-center gap-2">
+                            <i class="fa-brands fa-whatsapp fs-4"></i>
+                            <span>WhatsApp</span>
+                        </a>
+                        <a href="tel:+254705018954" class="btn btn-outline-light btn-lg rounded-pill px-4 py-3 d-inline-flex align-items-center gap-2">
+                            <i class="fa-solid fa-phone"></i>
+                            <span>Call Direct</span>
+                        </a>
+                    </div>
+
+                    <div class="row g-3 pt-3 border-top border-light border-opacity-25">
+                        <div class="col-sm-4 d-flex align-items-center gap-2">
+                            <i class="fa-solid fa-shield-check text-brand-accent fs-4"></i>
+                            <span class="small fw-semibold">0% Upfront Risk</span>
+                        </div>
+                        <div class="col-sm-4 d-flex align-items-center gap-2">
+                            <i class="fa-solid fa-mobile-screen-button text-brand-accent fs-4"></i>
+                            <span class="small fw-semibold">M-Pesa & Card Ready</span>
+                        </div>
+                        <div class="col-sm-4 d-flex align-items-center gap-2">
+                            <i class="fa-solid fa-clock-rotate-left text-brand-accent fs-4"></i>
+                            <span class="small fw-semibold">30 Days Free Support</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="card bg-white text-dark p-4 shadow-lg border-0 rounded-4">
+                        <div class="d-flex align-items-center justify-content-between mb-3 border-bottom pb-3">
+                            <span class="badge bg-brand-primary text-brand-accent px-3 py-2">Special Launch Offer</span>
+                            <span class="fw-bold text-success small"><i class="fa-solid fa-circle me-1"></i> Interactive Demo First</span>
+                        </div>
+                        <h4 class="fw-bold text-brand-primary mb-2">Request Your Free Prototype Demo</h4>
+                        <p class="small text-muted mb-3">No deposit required! We build a live, functional preview model of your web system before you commit to payment.</p>
+                        
+                        <ul class="list-unstyled mb-4 small text-muted">
+                            <li class="mb-2 d-flex align-items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-success fs-5"></i>
+                                <span>Customized design matching your brand</span>
+                            </li>
+                            <li class="mb-2 d-flex align-items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-success fs-5"></i>
+                                <span>Specific workflows for your industry niche</span>
+                            </li>
+                            <li class="mb-2 d-flex align-items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-success fs-5"></i>
+                                <span>100% money-back satisfaction guarantee</span>
+                            </li>
+                        </ul>
+
+                        <a href="https://wa.me/254705018954?text=Hello!%20I'd%20like%20to%20request%20a%20free%20interactive%20demo%20for%20my%20business." target="_blank" class="btn btn-brand-primary text-white w-100 py-3 rounded-3 fw-bold d-flex align-items-center justify-content-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-success fs-5"></i>
+                            <span>Claim Free Interactive Demo</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Skill Set & Services Section -->
+    <section id="services" class="py-5 bg-white border-bottom">
+        <div class="container py-md-3">
+            <div class="text-center max-w-xl mx-auto mb-5">
+                <span class="text-brand-primary fw-bold text-uppercase tracking-wider small">Core Services</span>
+                <h2 class="display-6 fw-bold text-brand-primary mt-1 mb-2">What We Do Best</h2>
+                <p class="text-muted small">From initial prototype design to full-stack code execution, cloud scaling, search visibility, and maintenance.</p>
+            </div>
+
+            <div class="row g-2 g-md-4">
+                <div class="col-6 col-lg-3">
+                    <div class="card h-100 p-3 p-md-4 border-0 shadow-sm bg-brand-primary text-white rounded-4 mobile-card-compact">
+                        <div class="bg-brand-accent text-dark rounded-3 d-inline-flex align-items-center justify-content-center p-2 p-md-3 mb-2 mb-md-3 icon-box">
+                            <i class="fa-solid fa-palette"></i>
+                        </div>
+                        <h3 class="h5 fw-bold text-brand-accent mb-2">Web Design</h3>
+                        <p class="small text-light opacity-75 mb-3">Intuitive UI/UX built with mobile responsiveness and high-converting interactive prototypes.</p>
+                        <ul class="list-unstyled small text-light opacity-90 mb-0">
+                            <li class="mb-2"><i class="fa-solid fa-check text-brand-accent me-2"></i>UI/UX Prototyping</li>
+                            <li class="mb-2"><i class="fa-solid fa-check text-brand-accent me-2"></i>Mobile Responsive</li>
+                            <li><i class="fa-solid fa-check text-brand-accent me-2"></i>Brand Styling</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="card h-100 p-3 p-md-4 border-0 shadow-sm bg-brand-primary text-white rounded-4 mobile-card-compact">
+                        <div class="bg-brand-accent text-dark rounded-3 d-inline-flex align-items-center justify-content-center p-2 p-md-3 mb-2 mb-md-3 icon-box">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <h3 class="h5 fw-bold text-brand-accent mb-2">Web Development</h3>
+                        <p class="small text-light opacity-75 mb-3">Custom web applications engineered for database reliability, API integrations, and M-Pesa checkout.</p>
+                        <ul class="list-unstyled small text-light opacity-90 mb-0">
+                            <li class="mb-2"><i class="fa-solid fa-check text-brand-accent me-2"></i>Full-Stack Web Systems</li>
+                            <li class="mb-2"><i class="fa-solid fa-check text-brand-accent me-2"></i>M-Pesa API Gateways</li>
+                            <li><i class="fa-solid fa-check text-brand-accent me-2"></i>Fast Load Speeds</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="card h-100 p-3 p-md-4 border-0 shadow-sm bg-brand-primary text-white rounded-4 mobile-card-compact">
+                        <div class="bg-brand-accent text-dark rounded-3 d-inline-flex align-items-center justify-content-center p-2 p-md-3 mb-2 mb-md-3 icon-box">
+                            <i class="fa-solid fa-magnifying-glass-chart"></i>
+                        </div>
+                        <h3 class="h5 fw-bold text-brand-accent mb-2">SEO Optimization</h3>
+                        <p class="small text-light opacity-75 mb-3">Comprehensive SEO strategies ensuring your site ranks high on Google and attracts organic search traffic.</p>
+                        <ul class="list-unstyled small text-light opacity-90 mb-0">
+                            <li class="mb-2"><i class="fa-solid fa-check text-brand-accent me-2"></i>Technical SEO Setup</li>
+                            <li class="mb-2"><i class="fa-solid fa-check text-brand-accent me-2"></i>Google Search Indexing</li>
+                            <li><i class="fa-solid fa-check text-brand-accent me-2"></i>Local Business Ranking</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="card h-100 p-3 p-md-4 border-0 shadow-sm bg-brand-primary text-white rounded-4 mobile-card-compact">
+                        <div class="bg-brand-accent text-dark rounded-3 d-inline-flex align-items-center justify-content-center p-2 p-md-3 mb-2 mb-md-3 icon-box">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        </div>
+                        <h3 class="h5 fw-bold text-brand-accent mb-2">Maintenance & Support</h3>
+                        <p class="small text-light opacity-75 mb-3">Continuous technical support, security vulnerability updates, routine database backups, and bug fixes.</p>
+                        <ul class="list-unstyled small text-light opacity-90 mb-0">
+                            <li class="mb-2"><i class="fa-solid fa-check text-brand-accent me-2"></i>Routine Security Patches</li>
+                            <li class="mb-2"><i class="fa-solid fa-check text-brand-accent me-2"></i>Automated Cloud Backups</li>
+                            <li><i class="fa-solid fa-check text-brand-accent me-2"></i>24/7 Bug Fix Response</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specialised Industry Niches Section -->
+    <section id="niches" class="py-5">
+        <div class="container py-md-4">
+            <div class="text-center max-w-xl mx-auto mb-5">
+                <span class="text-brand-primary fw-bold text-uppercase tracking-wider small">Targeted Industry Solutions</span>
+                <h2 class="display-5 fw-bold text-brand-primary mt-1 mb-3">Specialized Digital Web Solutions</h2>
+                <p class="text-muted">We don't build generic websites. We design specialized, business-critical systems engineered to increase operational efficiency and revenue.</p>
+            </div>
+
+            <div class="row g-2 g-md-4">
+                <div class="col-6 col-md-4 col-lg-4">
+                    <div class="card h-100 bg-white p-3 p-md-4 shadow-sm niche-card d-flex flex-column justify-content-between mobile-card-compact">
+                        <div>
+                            <div class="icon-box bg-success bg-opacity-10 text-success mb-2 mb-md-3">
+                                <i class="fa-solid fa-wheat-awn"></i>
+                            </div>
+                            <h4 class="fw-bold text-brand-primary mb-2">Agriculture & Agribusiness</h4>
+                            <p class="text-muted small">Digital produce marketplaces, cooperative tracking, and farmer payment apps.</p>
+                        </div>
+                        <ul class="list-unstyled pt-3 border-top text-muted small mt-3 mb-0">
+                            <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i>Buyer-Seller Marketplaces</li>
+                            <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i>Cooperative Member Portals</li>
+                            <li><i class="fa-solid fa-check text-success me-2"></i>Yield Tracking</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-4 col-lg-4">
+                    <div class="card h-100 bg-white p-3 p-md-4 shadow-sm niche-card d-flex flex-column justify-content-between mobile-card-compact">
+                        <div>
+                            <div class="icon-box bg-primary bg-opacity-10 text-primary mb-2 mb-md-3">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            </div>
+                            <h4 class="fw-bold text-brand-primary mb-2">Schools & Education</h4>
+                            <p class="text-muted small">School management portals, report cards, M-Pesa fees, and parent SMS alerts.</p>
+                        </div>
+                        <ul class="list-unstyled pt-3 border-top text-muted small mt-3 mb-0">
+                            <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i>Student & Grading Portals</li>
+                            <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i>M-Pesa Fee Collection</li>
+                            <li><i class="fa-solid fa-check text-success me-2"></i>Automated Parent SMS</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-4 col-lg-4">
+                    <div class="card h-100 bg-white p-3 p-md-4 shadow-sm niche-card d-flex flex-column justify-content-between mobile-card-compact">
+                        <div>
+                            <div class="icon-box bg-info bg-opacity-10 text-info mb-2 mb-md-3">
+                                <i class="fa-solid fa-building"></i>
+                            </div>
+                            <h4 class="fw-bold text-brand-primary mb-2">Real Estate & Housing</h4>
+                            <p class="text-muted small">Property listing portals, tenant rental management, and automated rent receipts.</p>
+                        </div>
+                        <ul class="list-unstyled pt-3 border-top text-muted small mt-3 mb-0">
+                            <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i>Property Search Filters</li>
+                            <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i>Tenant Payment Portals</li>
+                            <li><i class="fa-solid fa-check text-success me-2"></i>Lead Management</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-4 col-lg-4">
+                    <div class="card h-100 bg-white p-3 p-md-4 shadow-sm niche-card d-flex flex-column justify-content-between mobile-card-compact">
+                        <div>
+                            <div class="icon-box bg-danger bg-opacity-10 text-danger mb-2 mb-md-3">
+                                <i class="fa-solid fa-user-doctor"></i>
+                            </div>
+                            <h4 class="fw-bold text-brand-primary mb-2">Healthcare & Clinics</h4>
+                            <p class="text-muted small">Online doctor bookings, patient record portals, and clinic inventory control.</p>
+                        </div>
+                        <ul class="list-unstyled pt-3 border-top text-muted small mt-3 mb-0">
+                            <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i>Doctor Appointment Scheduling</li>
+                            <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i>Patient Records Management</li>
+                            <li><i class="fa-solid fa-check text-success me-2"></i>Appointment Reminders</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-4 col-lg-4">
+                    <div class="card h-100 bg-white p-3 p-md-4 shadow-sm niche-card d-flex flex-column justify-content-between mobile-card-compact">
+                        <div>
+                            <div class="icon-box bg-warning bg-opacity-10 text-warning mb-2 mb-md-3">
+                                <i class="fa-solid fa-cart-shopping"></i>
+                            </div>
+                            <h4 class="fw-bold text-brand-primary mb-2">Retail & E-Commerce</h4>
+                            <p class="text-muted small">Online stores with direct WhatsApp checkout and instant M-Pesa automated payments.</p>
+                        </div>
+                        <ul class="list-unstyled pt-3 border-top text-muted small mt-3 mb-0">
+                            <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i>WhatsApp Direct Orders</li>
+                            <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i>M-Pesa STK Checkout</li>
+                            <li><i class="fa-solid fa-check text-success me-2"></i>Inventory Management</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-4 col-lg-4">
+                    <div class="card h-100 bg-white p-3 p-md-4 shadow-sm niche-card d-flex flex-column justify-content-between mobile-card-compact">
+                        <div>
+                            <div class="icon-box bg-dark bg-opacity-10 text-dark mb-2 mb-md-3">
+                                <i class="fa-solid fa-truck-fast"></i>
+                            </div>
+                            <h4 class="fw-bold text-brand-primary mb-2">Transport & Logistics</h4>
+                            <p class="text-muted small">Fleet management portals, cargo tracking systems, and automated booking receipts.</p>
+                        </div>
+                        <ul class="list-unstyled pt-3 border-top text-muted small mt-3 mb-0">
+                            <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i>Parcel & Shipment Tracking</li>
+                            <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i>Driver & Delivery Booking</li>
+                            <li><i class="fa-solid fa-check text-success me-2"></i>Automated Receipts</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="collapse mt-2 mt-md-4" id="moreIndustriesCollapse">
+                <div class="row g-2 g-md-4 pt-2">
+                    <div class="col-6 col-md-4 col-lg-4">
+                        <div class="card h-100 bg-white p-3 p-md-4 shadow-sm niche-card d-flex flex-column justify-content-between mobile-card-compact">
+                            <div>
+                                <div class="icon-box bg-primary bg-opacity-10 text-primary mb-2 mb-md-3">
+                                    <i class="fa-solid fa-piggy-bank"></i>
+                                </div>
+                                <h4 class="fw-bold text-brand-primary mb-2">Finance & Microfinance</h4>
+                                <p class="text-muted small">Custom loan management, SACCO member management, and interest calculators.</p>
+                            </div>
+                            <ul class="list-unstyled pt-3 border-top text-muted small mt-3 mb-0">
+                                <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i>SACCO Member Accounts</li>
+                                <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i>Loan Application & Approval</li>
+                                <li><i class="fa-solid fa-check text-success me-2"></i>M-Pesa Disbursal Sync</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-4 col-lg-4">
+                        <div class="card h-100 bg-white p-3 p-md-4 shadow-sm niche-card d-flex flex-column justify-content-between mobile-card-compact">
+                            <div>
+                                <div class="icon-box bg-warning bg-opacity-10 text-warning mb-2 mb-md-3">
+                                    <i class="fa-solid fa-hotel"></i>
+                                </div>
+                                <h4 class="fw-bold text-brand-primary mb-2">Hospitality & Tourism</h4>
+                                <p class="text-muted small">Hotel room reservation platforms, safari booking engines, and digital menus.</p>
+                            </div>
+                            <ul class="list-unstyled pt-3 border-top text-muted small mt-3 mb-0">
+                                <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i>Direct Booking Engines</li>
+                                <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i>Tour & Safari Customizers</li>
+                                <li><i class="fa-solid fa-check text-success me-2"></i>Digital Menu & Ordering</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-4 col-lg-4">
+                        <div class="card h-100 bg-white p-3 p-md-4 shadow-sm niche-card d-flex flex-column justify-content-between mobile-card-compact">
+                            <div>
+                                <div class="icon-box bg-secondary bg-opacity-10 text-secondary mb-2 mb-md-3">
+                                    <i class="fa-solid fa-scale-balanced"></i>
+                                </div>
+                                <h4 class="fw-bold text-brand-primary mb-2">Legal Services</h4>
+                                <p class="text-muted small">Law firm client portals, document generation software, and case tracking.</p>
+                            </div>
+                            <ul class="list-unstyled pt-3 border-top text-muted small mt-3 mb-0">
+                                <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i>Secure Client Portals</li>
+                                <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i>Case File Tracking</li>
+                                <li><i class="fa-solid fa-check text-success me-2"></i>Appointment Booking</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-4 col-lg-4">
+                        <div class="card h-100 bg-white p-3 p-md-4 shadow-sm niche-card d-flex flex-column justify-content-between mobile-card-compact">
+                            <div>
+                                <div class="icon-box bg-info bg-opacity-10 text-info mb-2 mb-md-3">
+                                    <i class="fa-solid fa-hand-holding-heart"></i>
+                                </div>
+                                <h4 class="fw-bold text-brand-primary mb-2">NGOs & Non-Profits</h4>
+                                <p class="text-muted small">Donation tracking portals, donor management CRM, and volunteer portals.</p>
+                            </div>
+                            <ul class="list-unstyled pt-3 border-top text-muted small mt-3 mb-0">
+                                <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i>M-Pesa Donation Gateways</li>
+                                <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i>Impact Reports Showcase</li>
+                                <li><i class="fa-solid fa-check text-success me-2"></i>Volunteer Portal</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-4 col-lg-4">
+                        <div class="card h-100 bg-white p-3 p-md-4 shadow-sm niche-card d-flex flex-column justify-content-between mobile-card-compact">
+                            <div>
+                                <div class="icon-box bg-danger bg-opacity-10 text-danger mb-2 mb-md-3">
+                                    <i class="fa-solid fa-industry"></i>
+                                </div>
+                                <h4 class="fw-bold text-brand-primary mb-2">Manufacturing</h4>
+                                <p class="text-muted small">Raw material inventory, batch tracking, and distributor order portals.</p>
+                            </div>
+                            <ul class="list-unstyled pt-3 border-top text-muted small mt-3 mb-0">
+                                <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i>Batch Production Logs</li>
+                                <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i>Distributor Portal</li>
+                                <li><i class="fa-solid fa-check text-success me-2"></i>Inventory Control</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-4 col-lg-4">
+                        <div class="card h-100 bg-white p-3 p-md-4 shadow-sm niche-card d-flex flex-column justify-content-between mobile-card-compact">
+                            <div>
+                                <div class="icon-box bg-success bg-opacity-10 text-success mb-2 mb-md-3">
+                                    <i class="fa-solid fa-dumbbell"></i>
+                                </div>
+                                <h4 class="fw-bold text-brand-primary mb-2">Fitness & Gym</h4>
+                                <p class="text-muted small">Gym membership renewal apps and session scheduling tools.</p>
+                            </div>
+                            <ul class="list-unstyled pt-3 border-top text-muted small mt-3 mb-0">
+                                <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i>Member Renewal Systems</li>
+                                <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i>Class Slot Reservation</li>
+                                <li><i class="fa-solid fa-check text-success me-2"></i>Payment Reminders</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-5">
+                <button class="btn btn-brand-primary px-4 py-3 rounded-pill fw-bold d-inline-flex align-items-center gap-2 shadow-sm" type="button" data-bs-toggle="collapse" data-bs-target="#moreIndustriesCollapse" aria-expanded="false" aria-controls="moreIndustriesCollapse">
+                    <span>View All Supported Industries</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enticing Offer Section -->
+    <section id="offer" class="py-5 bg-white border-top border-bottom">
+        <div class="container py-md-4">
+            <div class="row align-items-center gy-4">
+                <div class="col-lg-6">
+                    <span class="badge bg-brand-accent text-dark px-3 py-2 rounded-pill fw-bold mb-2">100% Risk-Free Commitment</span>
+                    <h2 class="display-5 fw-bold text-brand-primary mb-3">Pay $0 Until You See Your Interactive Demo</h2>
+                    <p class="text-muted lead fs-6 mb-4">
+                        We believe trust is earned through demonstration, not sales talk. We will build a live functional wireframe demo of your web platform **before you spend a single dollar**.
+                    </p>
+
+                    <div class="d-flex flex-column gap-3 mb-4">
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="bg-brand-primary text-brand-accent rounded-circle p-2 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 42px; height: 42px;">
+                                <span class="fw-bold">1</span>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold text-brand-primary mb-0">Free 15-Minute Strategy Chat</h6>
+                                <p class="small text-muted mb-0">Share your project goals via WhatsApp or phone call.</p>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="bg-brand-primary text-brand-accent rounded-circle p-2 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 42px; height: 42px;">
+                                <span class="fw-bold">2</span>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold text-brand-primary mb-0">We Build Your Prototype Model</h6>
+                                <p class="small text-muted mb-0">Within 3 to 5 business days, we construct an interactive demo.</p>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="bg-brand-primary text-brand-accent rounded-circle p-2 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 42px; height: 42px;">
+                                <span class="fw-bold">3</span>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold text-brand-primary mb-0">Review, Test & Approve</h6>
+                                <p class="small text-muted mb-0">Only authorize full build payments once you love the prototype design!</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="https://wa.me/254705018954?text=Hi!%20I'm%20interested%20in%20the%20Risk-Free%20Prototype%20Offer." target="_blank" class="btn btn-brand-accent rounded-pill px-4 py-3 text-brand-primary">
+                        Claim Your Risk-Free Prototype <i class="fa-solid fa-arrow-right ms-2"></i>
+                    </a>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="bg-brand-primary text-white p-4 p-md-5 rounded-4 shadow-lg position-relative overflow-hidden">
+                        <div class="position-relative z-1">
+                            <h3 class="fw-bold mb-3 text-brand-accent">Our Triple Satisfaction Guarantee</h3>
+                            
+                            <div class="d-flex align-items-start gap-3 mb-4">
+                                <i class="fa-solid fa-shield-halved text-brand-accent fs-2"></i>
+                                <div>
+                                    <h5 class="fw-bold mb-1">0% Down Payment First</h5>
+                                    <p class="small text-light opacity-75 mb-0">No forced upfront retainers. See working concepts before signing off on contracts.</p>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-start gap-3 mb-4">
+                                <i class="fa-solid fa-headset text-brand-accent fs-2"></i>
+                                <div>
+                                    <h5 class="fw-bold mb-1">30 Days Free Post-Launch Maintenance</h5>
+                                    <p class="small text-light opacity-75 mb-0">We provide 1 month of complimentary bug fixes, tweaks, and technical support after launch.</p>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-start gap-3">
+                                <i class="fa-solid fa-gauge-high text-brand-accent fs-2"></i>
+                                <div>
+                                    <h5 class="fw-bold mb-1">Fast Turnaround & Speed Guarantee</h5>
+                                    <p class="small text-light opacity-75 mb-0">Mobile-first, lightning-fast loading speeds on mobile networks.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & WhatsApp Section -->
+    <section id="contact" class="py-5">
+        <div class="container py-md-4">
+            <div class="row gy-5">
+                <div class="col-lg-5">
+                    <span class="text-brand-primary fw-bold text-uppercase tracking-wider small">Get In Touch</span>
+                    <h2 class="display-5 fw-bold text-brand-primary mt-1 mb-4">Let's Build Your System Today</h2>
+                    <p class="text-muted mb-4">Have an upcoming system project for your school, farm, clinic, or business? Talk directly to our technical team now.</p>
+
+                    <div class="d-flex align-items-center gap-3 mb-4">
+                        <div class="rounded-circle p-3 text-white bg-success d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                            <i class="fa-brands fa-whatsapp fs-3"></i>
+                        </div>
+                        <div>
+                            <span class="text-muted small d-block">WhatsApp Instant Messaging</span>
+                            <a href="https://wa.me/254705018954" target="_blank" class="fw-bold fs-5 text-decoration-none text-brand-primary">+254 705018954</a>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-3 mb-4">
+                        <div class="rounded-circle p-3 text-white bg-brand-primary d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                            <i class="fa-solid fa-phone fs-4"></i>
+                        </div>
+                        <div>
+                            <span class="text-muted small d-block">Direct Phone Call</span>
+                            <a href="tel:+254705018954" class="fw-bold fs-5 text-decoration-none text-brand-primary">+254 705018954</a>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="rounded-circle p-3 text-brand-primary bg-primary bg-opacity-10 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                            <i class="fa-solid fa-envelope fs-4"></i>
+                        </div>
+                        <div>
+                            <span class="text-muted small d-block">Email Contact</span>
+                            <span class="fw-bold fs-6 text-brand-primary">info@lakerstech.com</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="card bg-white p-4 p-md-5 shadow-sm border-0 rounded-4">
+                        <h4 class="fw-bold text-brand-primary mb-3">Send Us a Direct Message</h4>
+                        <form action="https://wa.me/254700000000" method="GET" target="_blank">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold small">Your Name</label>
+                                    <input type="text" class="form-control py-2" placeholder="e.g. John Doe" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold small">Phone / WhatsApp Number</label>
+                                    <input type="tel" class="form-control py-2" placeholder="+254 700 000000" required>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold small">Select Industry Niche</label>
+                                    <select class="form-select py-2">
+                                        <option value="Agriculture">Agriculture & Agribusiness</option>
+                                        <option value="Schools">School & Educational Portal</option>
+                                        <option value="Real Estate">Real Estate & Property</option>
+                                        <option value="Healthcare">Healthcare & Private Clinic</option>
+                                        <option value="Retail">Retail & E-Commerce Store</option>
+                                        <option value="Other">Custom Corporate Web App</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold small">Project Overview</label>
+                                    <textarea class="form-control" rows="4" placeholder="Briefly describe what features your business needs..." required></textarea>
+                                </div>
+                                <div class="col-12 mt-4">
+                                    <button type="submit" class="btn btn-brand-primary text-white w-100 py-3 rounded-3 fw-bold d-flex align-items-center justify-content-center gap-2">
+                                        <span>Submit Project Inquiry</span>
+                                        <i class="fa-solid fa-paper-plane"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating WhatsApp CTA Button -->
+    <a href="https://wa.me/254705018954?text=Hello%20LakersTech%20Team,%20I'm%20interested%20in%20a%20custom%20website/app%20for%20my%20business." target="_blank" class="floating-whatsapp" title="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer class="bg-brand-primary text-white py-5">
+        <div class="container">
+            <div class="row gy-4 mb-4">
+                <div class="col-lg-6">
+                    <a class="navbar-brand d-flex align-items-center gap-2 mb-3" href="#">
+                        <!-- Footer Logo Image Replaced Here -->
+                        <img src="image/logo1.png" alt="LakersTech Logo" style="width: 36px; height: 36px; object-fit: contain;" class="rounded-3">
+                        <span class="fw-bold fs-4 text-white">Lakers<span class="text-warning">Tech</span></span>
+                    </a>
+                    <p class="text-light opacity-75 small mb-4 max-w-sm">Tailored digital web platforms for Agriculture, Education, Real Estate, Healthcare, and Retail with a 0% Upfront Risk Guarantee.</p>
+                </div>
+
+                <div class="col-lg-3 col-6">
+                    <h6 class="fw-bold text-brand-accent mb-3">Specialized Niches</h6>
+                    <ul class="list-unstyled small text-light opacity-75 d-flex flex-column gap-2 mb-0">
+                        <li>Agribusiness Marketplaces</li>
+                        <li>School Management Portals</li>
+                        <li>Real Estate Listings</li>
+                        <li>Clinic Appointment Systems</li>
+                        <li>M-Pesa Online Stores</li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-6">
+                    <h6 class="fw-bold text-brand-accent mb-3">Direct Contact</h6>
+                    <p class="small text-light opacity-75 mb-2"><i class="fa-brands fa-whatsapp me-2"></i> +254 705018954</p>
+                    <p class="small text-light opacity-75 mb-2"><i class="fa-solid fa-phone me-2"></i> +254 705018954</p>
+                    <p class="small text-light opacity-75 mb-0"><i class="fa-solid fa-envelope me-2"></i> info@lakerstech.com</p>
+                </div>
+            </div>
+
+            <div class="text-center pt-4 border-top border-light border-opacity-25 text-light opacity-75 small">
+                <p class="mb-0">&copy; 2026 LakersTech Technologies. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Official Bootstrap 5 Bundle JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Bootstrap 5 Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Fix mobile offcanvas navigation -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const menuElement = document.getElementById('mobileOffcanvasNav');
+
+    if (!menuElement || typeof bootstrap === 'undefined') return;
+
+    const menu = bootstrap.Offcanvas.getOrCreateInstance(menuElement);
+    let pendingDestination = null;
+
+    menuElement.querySelectorAll('a[href]').forEach(function (link) {
+
+        // Keep the Services dropdown working normally
+        if (link.matches('[data-bs-toggle="collapse"]')) return;
+
+        link.addEventListener('click', function (event) {
+            const destination = link.getAttribute('href');
+
+            if (!destination || destination === '#') return;
+
+            // Allow external links such as WhatsApp to work normally
+            if (/^(https?:|mailto:|tel:)/i.test(destination)) return;
+
+            event.preventDefault();
+            pendingDestination = destination;
+            menu.hide();
+        });
+    });
+
+    menuElement.addEventListener('hidden.bs.offcanvas', function () {
+        if (!pendingDestination) return;
+
+        const destination = pendingDestination;
+        pendingDestination = null;
+
+        // Navigate to sections on the same page
+        if (destination.startsWith('#')) {
+            const target = document.querySelector(destination);
+
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+
+                history.replaceState(null, '', destination);
+            }
+        } else {
+            // Navigate to other pages
+            window.location.assign(destination);
+        }
+    });
+});
+</script>
+</body>
+</html>
+</body>
+</html>

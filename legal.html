@@ -1,0 +1,1270 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Legal & Terms | LakersTech</title>
+    <meta name="description" content="Read the LakersTech website terms, service conditions, privacy information, intellectual property provisions and policies.">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --brand-primary: #1C2459;
+            --brand-secondary: #2A3680;
+            --brand-accent: #F5FF67;
+            --brand-dark-accent: #D3DC11;
+            --light-bg: #F8F9FA;
+            --muted: #5C6584;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--brand-primary);
+            background: #fff;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .text-brand-primary {
+            color: var(--brand-primary) !important;
+        }
+
+        .bg-brand-primary {
+            background: var(--brand-primary) !important;
+        }
+
+        .btn-brand {
+            background: var(--brand-accent);
+            color: var(--brand-primary);
+            border: none;
+            font-weight: 800;
+            transition: .3s;
+        }
+
+        .btn-brand:hover {
+            background: var(--brand-dark-accent);
+            color: var(--brand-primary);
+            transform: translateY(-2px);
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+            font-weight: 700;
+        }
+
+        .btn-whatsapp:hover {
+            background: #1eae55;
+            color: white;
+        }
+
+        /* Navigation */
+        .custom-nav {
+            min-height: 78px;
+            z-index: 1000;
+        }
+
+        .navbar-brand img {
+            width: 43px;
+            height: 43px;
+            object-fit: contain;
+        }
+
+        .nav-link {
+            color: var(--brand-primary) !important;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #929d00 !important;
+        }
+
+        /* Hero */
+        .legal-hero {
+            position: relative;
+            overflow: hidden;
+            padding: 90px 0 100px;
+            color: white;
+            background:
+                radial-gradient(circle at 85% 15%, rgba(245,255,103,.14), transparent 25%),
+                linear-gradient(125deg, #171e50, #2A3680);
+        }
+
+        .hero-decoration {
+            position: absolute;
+            width: 330px;
+            height: 330px;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 50%;
+            right: -100px;
+            bottom: -190px;
+        }
+
+        .hero-decoration::before {
+            content: "";
+            position: absolute;
+            inset: 35px;
+            border: 1px solid rgba(245,255,103,.2);
+            border-radius: 50%;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            gap: 9px;
+            align-items: center;
+            padding: 9px 17px;
+            border-radius: 50px;
+            background: rgba(245,255,103,.13);
+            border: 1px solid rgba(245,255,103,.3);
+            color: var(--brand-accent);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800;
+            letter-spacing: -2px;
+        }
+
+        .hero-title span {
+            color: var(--brand-accent);
+        }
+
+        .hero-description {
+            max-width: 650px;
+            color: rgba(255,255,255,.75);
+            line-height: 1.9;
+            font-size: 14px;
+        }
+
+        /* Content */
+        .legal-intro {
+            background: white;
+            border: 1px solid #edf0f6;
+            border-radius: 17px;
+            padding: 27px;
+            box-shadow: 0 8px 30px rgba(28,36,89,.05);
+        }
+
+        .legal-intro-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f4f6d9;
+            border-radius: 13px;
+            color: var(--brand-primary);
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .legal-layout {
+            display: grid;
+            grid-template-columns: 270px 1fr;
+            gap: 35px;
+            align-items: start;
+        }
+
+        .legal-sidebar {
+            position: sticky;
+            top: 105px;
+            background: #f8f9fc;
+            border: 1px solid #edf0f6;
+            border-radius: 16px;
+            padding: 22px;
+        }
+
+        .sidebar-title {
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .legal-sidebar a {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            padding: 11px 10px;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: .2s;
+        }
+
+        .legal-sidebar a i {
+            width: 17px;
+            color: #929d00;
+        }
+
+        .legal-sidebar a:hover {
+            color: var(--brand-primary);
+            background: #edf0d0;
+        }
+
+        .legal-content {
+            min-width: 0;
+        }
+
+        .legal-section {
+            padding: 28px 0;
+            border-bottom: 1px solid #edf0f6;
+            scroll-margin-top: 100px;
+        }
+
+        .legal-section:first-child {
+            padding-top: 0;
+        }
+
+        .legal-section:last-child {
+            border-bottom: none;
+        }
+
+        .section-number {
+            width: 37px;
+            height: 37px;
+            min-width: 37px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 11px;
+            background: #f4f6d9;
+            color: var(--brand-primary);
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .legal-section h2 {
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -.5px;
+            margin-bottom: 17px;
+        }
+
+        .legal-section p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 2;
+            margin-bottom: 13px;
+        }
+
+        .legal-section ul {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .legal-section li {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.9;
+            padding-left: 5px;
+            margin-bottom: 7px;
+        }
+
+        .legal-section li::marker {
+            color: #a2ad00;
+        }
+
+        .highlight-box {
+            background: #f8f9e9;
+            border-left: 4px solid var(--brand-dark-accent);
+            border-radius: 9px;
+            padding: 18px 20px;
+            margin: 18px 0;
+        }
+
+        .highlight-box p {
+            margin-bottom: 0;
+        }
+
+        .last-updated {
+            display: inline-flex;
+            gap: 8px;
+            align-items: center;
+            background: #f4f6d9;
+            color: var(--brand-primary);
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* Contact box */
+        .legal-contact {
+            background: var(--brand-primary);
+            color: white;
+            border-radius: 18px;
+            padding: 30px;
+        }
+
+        .legal-contact p {
+            color: rgba(255,255,255,.7);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* CTA */
+        .bottom-cta {
+            background: linear-gradient(120deg, #1C2459, #303d91);
+            border-radius: 22px;
+            padding: 50px 30px;
+            color: white;
+        }
+
+        .bottom-cta h2 {
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        /* Footer */
+        footer {
+            background: #151c49;
+        }
+
+        .footer-heading {
+            color: var(--brand-accent);
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 18px;
+        }
+
+        .footer-link {
+            color: rgba(255,255,255,.7);
+            font-size: 12px;
+            display: block;
+            margin-bottom: 12px;
+            transition: .2s;
+        }
+
+        .footer-link:hover {
+            color: var(--brand-accent);
+            transform: translateX(3px);
+        }
+
+        .footer-text {
+            color: rgba(255,255,255,.65);
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: #25D366;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+            z-index: 999;
+            box-shadow: 0 5px 20px rgba(0,0,0,.2);
+        }
+
+        .floating-whatsapp:hover {
+            color: white;
+            transform: scale(1.08);
+        }
+
+        @media(max-width: 991px) {
+            .legal-layout {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .legal-sidebar {
+                position: static;
+            }
+
+            .legal-sidebar nav {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 3px;
+            }
+        }
+
+        @media(max-width: 576px) {
+            .legal-hero {
+                padding: 70px 0 80px;
+            }
+
+            .hero-title {
+                letter-spacing: -1px;
+            }
+
+            .legal-intro {
+                padding: 22px;
+            }
+
+            .legal-section h2 {
+                font-size: 17px;
+            }
+
+            .legal-contact {
+                padding: 25px 20px;
+            }
+
+            .bottom-cta {
+                padding: 38px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar navbar-expand-lg sticky-top bg-white shadow-sm custom-nav">
+    <div class="container">
+
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+            <img src="image/logo2.jpg" alt="LakersTech Logo" class="rounded-3">
+            <span class="fw-bold fs-4 text-brand-primary">
+                Lakers<span class="text-warning">Tech</span>
+            </span>
+        </a>
+
+        <div class="d-flex align-items-center gap-2 order-lg-3">
+
+            <a href="https://wa.me/254700000000"
+               target="_blank"
+               class="btn btn-whatsapp rounded-pill px-3 py-2 small">
+                <i class="fa-brands fa-whatsapp me-1"></i>
+                <span class="d-none d-sm-inline">WhatsApp</span>
+            </a>
+
+            <button class="navbar-toggler border-0 shadow-none"
+                    type="button"
+                    data-bs-toggle="offcanvas"
+                    data-bs-target="#mobileMenu">
+                <i class="fa-solid fa-bars fs-3 text-brand-primary"></i>
+            </button>
+
+        </div>
+
+        <div class="collapse navbar-collapse justify-content-center order-lg-2">
+            <ul class="navbar-nav align-items-lg-center fw-semibold">
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="index.html">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="index.html#services">Services</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="abou1.html">About Us</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="contact.html">Contact Us</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active px-3" href="legal.html">Legal & Terms</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="mobileMenu">
+
+    <div class="offcanvas-header border-bottom">
+        <h5 class="fw-bold text-brand-primary">
+            Lakers<span class="text-warning">Tech</span>
+        </h5>
+
+        <button type="button" class="btn-close"
+                data-bs-dismiss="offcanvas"></button>
+    </div>
+
+    <div class="offcanvas-body">
+
+        <div class="navbar-nav fw-semibold">
+            <a class="nav-link py-3" href="index.html">Home</a>
+            <a class="nav-link py-3" href="index.html#services">Services</a>
+            <a class="nav-link py-3" href="abou1.html">About Us</a>
+            <a class="nav-link py-3" href="contact.html">Contact Us</a>
+            <a class="nav-link py-3 active" href="legal.html">Legal & Terms</a>
+        </div>
+
+        <hr>
+
+        <a href="https://wa.me/254700000000"
+           class="btn btn-whatsapp w-100 rounded-pill py-3">
+            <i class="fa-brands fa-whatsapp me-2"></i>
+            Chat on WhatsApp
+        </a>
+
+    </div>
+</div>
+
+<!-- HERO -->
+<section class="legal-hero">
+
+    <div class="hero-decoration"></div>
+
+    <div class="container position-relative">
+
+        <div class="hero-tag mb-4">
+            <i class="fa-solid fa-scale-balanced"></i>
+            TRANSPARENCY & TRUST
+        </div>
+
+        <h1 class="hero-title mb-4">
+            Legal Information
+            <span>& Terms.</span>
+        </h1>
+
+        <p class="hero-description mb-4">
+            Clear expectations create better working relationships.
+            Explore the terms, policies and guidelines that govern
+            the use of LakersTech's website and services.
+        </p>
+
+        <div class="last-updated">
+            <i class="fa-regular fa-calendar"></i>
+            Last updated: 19 December 2026
+        </div>
+
+    </div>
+</section>
+
+<!-- INTRODUCTION -->
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="legal-intro">
+
+            <div class="legal-intro-icon">
+                <i class="fa-solid fa-file-contract"></i>
+            </div>
+
+            <h4 class="fw-bold mb-3">Welcome to LakersTech</h4>
+
+            <p class="text-secondary small mb-3" style="line-height:1.9;">
+                These terms and policies explain the conditions under
+                which you may access our website, communicate with us
+                and engage our digital development services.
+            </p>
+
+            <p class="text-secondary small mb-0" style="line-height:1.9;">
+                By accessing this website, you acknowledge that you
+                have read these website terms. Individual projects
+                may also be governed by separate written agreements,
+                proposals and service specifications.
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- LEGAL CONTENT -->
+<section class="pb-5">
+
+    <div class="container">
+
+        <div class="legal-layout">
+
+            <!-- SIDEBAR -->
+            <aside class="legal-sidebar">
+
+                <div class="sidebar-title">
+                    <i class="fa-solid fa-list-ul me-2"></i>
+                    On This Page
+                </div>
+
+                <nav>
+                    <a href="#acceptance">
+                        <i class="fa-solid fa-check-circle"></i>
+                        Acceptance of Terms
+                    </a>
+
+                    <a href="#services">
+                        <i class="fa-solid fa-laptop-code"></i>
+                        Our Services
+                    </a>
+
+                    <a href="#projects">
+                        <i class="fa-solid fa-diagram-project"></i>
+                        Project Agreements
+                    </a>
+
+                    <a href="#payments">
+                        <i class="fa-solid fa-money-bill-wave"></i>
+                        Payments
+                    </a>
+
+                    <a href="#intellectual">
+                        <i class="fa-solid fa-lightbulb"></i>
+                        Intellectual Property
+                    </a>
+
+                    <a href="#privacy">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        Privacy
+                    </a>
+
+                    <a href="#thirdparty">
+                        <i class="fa-solid fa-link"></i>
+                        Third-Party Services
+                    </a>
+
+                    <a href="#warranty">
+                        <i class="fa-solid fa-shield"></i>
+                        Warranties
+                    </a>
+
+                    <a href="#liability">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                        Liability
+                    </a>
+
+                    <a href="#termination">
+                        <i class="fa-solid fa-ban"></i>
+                        Termination
+                    </a>
+
+                    <a href="#changes">
+                        <i class="fa-solid fa-rotate"></i>
+                        Changes to Terms
+                    </a>
+
+                    <a href="#contact">
+                        <i class="fa-solid fa-envelope"></i>
+                        Contact
+                    </a>
+                </nav>
+
+            </aside>
+
+            <!-- MAIN CONTENT -->
+            <main class="legal-content">
+
+                <!-- 01 -->
+                <section class="legal-section" id="acceptance">
+
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="section-number">01</div>
+                        <h2 class="mb-0">Acceptance of Terms</h2>
+                    </div>
+
+                    <p>
+                        By accessing or using the LakersTech website,
+                        you agree to comply with these website terms
+                        and conditions.
+                    </p>
+
+                    <p>
+                        If you do not agree with any part of these terms,
+                        you should discontinue use of the website.
+                    </p>
+
+                    <p>
+                        These website terms apply to visitors, prospective
+                        customers and individuals communicating with
+                        LakersTech through its online channels.
+                    </p>
+
+                </section>
+
+                <!-- 02 -->
+                <section class="legal-section" id="services">
+
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="section-number">02</div>
+                        <h2 class="mb-0">Our Services</h2>
+                    </div>
+
+                    <p>
+                        LakersTech provides digital development and
+                        technology-related services, which may include:
+                    </p>
+
+                    <ul>
+                        <li>Website design and development.</li>
+                        <li>Custom web application development.</li>
+                        <li>E-commerce and online marketplace solutions.</li>
+                        <li>Search engine optimization and website improvement.</li>
+                        <li>System maintenance and technical support.</li>
+                        <li>UI/UX design and digital prototyping.</li>
+                        <li>Integration with third-party platforms and APIs.</li>
+                    </ul>
+
+                    <p>
+                        The exact scope, availability, deliverables and
+                        pricing of each service will be communicated
+                        during project discussions and confirmed in
+                        the relevant project agreement.
+                    </p>
+
+                </section>
+
+                <!-- 03 -->
+                <section class="legal-section" id="projects">
+
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="section-number">03</div>
+                        <h2 class="mb-0">Project Agreements</h2>
+                    </div>
+
+                    <p>
+                        Before a development project begins, LakersTech
+                        and the client should establish a clear understanding
+                        of the work to be performed.
+                    </p>
+
+                    <p>Project documentation may specify:</p>
+
+                    <ul>
+                        <li>The project objectives and requirements.</li>
+                        <li>Features and functionality to be delivered.</li>
+                        <li>Project timelines and milestones.</li>
+                        <li>Client responsibilities and required materials.</li>
+                        <li>Pricing and payment arrangements.</li>
+                        <li>Testing, approval and delivery procedures.</li>
+                        <li>Maintenance and post-launch support.</li>
+                    </ul>
+
+                    <div class="highlight-box">
+                        <p>
+                            <strong>Important:</strong> A project quotation
+                            or initial discussion does not automatically
+                            constitute a final development agreement.
+                            Project commitments should be confirmed
+                            in writing by both parties.
+                        </p>
+                    </div>
+
+                </section>
+
+                <!-- 04 -->
+                <section class="legal-section" id="payments">
+
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="section-number">04</div>
+                        <h2 class="mb-0">Payments and Pricing</h2>
+                    </div>
+
+                    <p>
+                        Service prices will depend on the complexity,
+                        requirements, functionality and scope of each
+                        project.
+                    </p>
+
+                    <p>
+                        Payment arrangements, including any deposit,
+                        milestone payments or final balance, will be
+                        communicated and agreed upon before work begins.
+                    </p>
+
+                    <ul>
+                        <li>Clients should follow the agreed payment schedule.</li>
+                        <li>Any additional work outside the agreed scope may require a separate quotation.</li>
+                        <li>Changes that affect the project cost or delivery timeline should be approved before implementation.</li>
+                        <li>Invoices and payment confirmations should be retained by both parties.</li>
+                    </ul>
+
+                    <p>
+                        Refunds, cancellations and adjustments will be
+                        handled according to the applicable project
+                        agreement and relevant consumer protection laws.
+                    </p>
+
+                </section>
+
+                <!-- 05 -->
+                <section class="legal-section" id="intellectual">
+
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="section-number">05</div>
+                        <h2 class="mb-0">Intellectual Property</h2>
+                    </div>
+
+                    <p>
+                        Website content, branding, graphics, designs,
+                        original code and other materials displayed on
+                        this website may be protected by intellectual
+                        property laws.
+                    </p>
+
+                    <p>
+                        Unless otherwise agreed in writing, visitors
+                        may not reproduce, distribute, republish or
+                        commercially exploit LakersTech website
+                        materials without permission.
+                    </p>
+
+                    <p>
+                        For client projects, ownership and licensing
+                        arrangements relating to source code, designs,
+                        documentation, content and other deliverables
+                        should be specified in the relevant project agreement.
+                    </p>
+
+                    <p>
+                        Third-party software, libraries, fonts, images
+                        and other resources remain subject to their
+                        respective licences and usage conditions.
+                    </p>
+
+                </section>
+
+                <!-- 06 -->
+                <section class="legal-section" id="privacy">
+
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="section-number">06</div>
+                        <h2 class="mb-0">Privacy and Personal Information</h2>
+                    </div>
+
+                    <p>
+                        LakersTech may receive personal information
+                        when visitors voluntarily contact us, submit
+                        project enquiries or communicate through
+                        our available channels.
+                    </p>
+
+                    <p>Information may include:</p>
+
+                    <ul>
+                        <li>Your name.</li>
+                        <li>Your email address.</li>
+                        <li>Your telephone number.</li>
+                        <li>Information about your business or project.</li>
+                        <li>Other details you voluntarily provide.</li>
+                    </ul>
+
+                    <p>
+                        Such information should be used only for
+                        legitimate business purposes, including
+                        responding to enquiries, discussing projects,
+                        preparing quotations and providing agreed services.
+                    </p>
+
+                    <p>
+                        We aim to handle personal information responsibly
+                        and apply reasonable measures to protect it.
+                        Information should not be disclosed to unrelated
+                        parties except where authorized, legally required
+                        or otherwise permitted by applicable law.
+                    </p>
+
+                    <div class="highlight-box">
+                        <p>
+                            <strong>Privacy reminder:</strong> Do not submit
+                            passwords, payment card details, confidential
+                            business credentials or other highly sensitive
+                            information through ordinary enquiry forms
+                            or public communication channels.
+                        </p>
+                    </div>
+
+                    <p>
+                        Individuals may contact us to ask about the
+                        personal information they have provided and
+                        applicable privacy rights.
+                    </p>
+
+                </section>
+
+                <!-- 07 -->
+                <section class="legal-section" id="thirdparty">
+
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="section-number">07</div>
+                        <h2 class="mb-0">Third-Party Services and Links</h2>
+                    </div>
+
+                    <p>
+                        Our website or projects may contain links to
+                        external websites, tools, hosting providers,
+                        payment processors, APIs and other third-party
+                        platforms.
+                    </p>
+
+                    <p>
+                        These services may operate under their own
+                        terms, privacy policies and technical conditions.
+                    </p>
+
+                    <p>
+                        LakersTech does not control every external
+                        platform and cannot guarantee the availability,
+                        security or accuracy of all third-party services.
+                    </p>
+
+                    <p>
+                        Clients should review the relevant third-party
+                        conditions before using services integrated
+                        into their projects.
+                    </p>
+
+                </section>
+
+                <!-- 08 -->
+                <section class="legal-section" id="warranty">
+
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="section-number">08</div>
+                        <h2 class="mb-0">Service Quality and Warranties</h2>
+                    </div>
+
+                    <p>
+                        LakersTech aims to deliver digital solutions
+                        that meet the requirements agreed upon with
+                        each client.
+                    </p>
+
+                    <p>
+                        Testing, revisions, maintenance and post-launch
+                        support will be provided according to the
+                        applicable project agreement.
+                    </p>
+
+                    <p>
+                        Unless expressly agreed in writing, no particular
+                        business result, search engine ranking, sales
+                        volume, traffic level or financial outcome is
+                        guaranteed.
+                    </p>
+
+                    <p>
+                        Clients are responsible for providing accurate
+                        project information, reviewing deliverables
+                        and communicating issues within the agreed
+                        review or support period.
+                    </p>
+
+                </section>
+
+                <!-- 09 -->
+                <section class="legal-section" id="liability">
+
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="section-number">09</div>
+                        <h2 class="mb-0">Limitation of Liability</h2>
+                    </div>
+
+                    <p>
+                        To the extent permitted by applicable law,
+                        LakersTech is not responsible for losses arising
+                        from circumstances outside its reasonable control,
+                        including third-party outages, hosting failures,
+                        unauthorized access caused by compromised
+                        client credentials or client-provided inaccurate
+                        information.
+                    </p>
+
+                    <p>
+                        Nothing in these terms excludes or limits
+                        liability where such exclusion or limitation
+                        would be unlawful.
+                    </p>
+
+                    <p>
+                        Any additional liability arrangements relating
+                        to a development project should be stated in
+                        the relevant written agreement.
+                    </p>
+
+                </section>
+
+                <!-- 10 -->
+                <section class="legal-section" id="termination">
+
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="section-number">10</div>
+                        <h2 class="mb-0">Suspension and Termination</h2>
+                    </div>
+
+                    <p>
+                        LakersTech may restrict access to its website
+                        or suspend a service where reasonably necessary
+                        to protect its systems, comply with legal
+                        obligations or address misuse.
+                    </p>
+
+                    <p>
+                        Either party may seek to terminate a client
+                        project in accordance with the applicable
+                        project agreement.
+                    </p>
+
+                    <p>
+                        Outstanding payments, ownership arrangements,
+                        confidentiality obligations and other provisions
+                        intended to continue after termination will
+                        remain subject to the applicable agreement
+                        and law.
+                    </p>
+
+                </section>
+
+                <!-- 11 -->
+                <section class="legal-section" id="changes">
+
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="section-number">11</div>
+                        <h2 class="mb-0">Changes to These Terms</h2>
+                    </div>
+
+                    <p>
+                        LakersTech may update these website terms
+                        when necessary to reflect changes in its
+                        operations, services, technology or legal
+                        requirements.
+                    </p>
+
+                    <p>
+                        Updated terms will be published on this page
+                        together with a revised update date.
+                    </p>
+
+                    <p>
+                        Visitors are encouraged to review this page
+                        periodically.
+                    </p>
+
+                </section>
+
+                <!-- 12 -->
+                <section class="legal-section" id="law">
+
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="section-number">12</div>
+                        <h2 class="mb-0">Applicable Law and Disputes</h2>
+                    </div>
+
+                    <p>
+                        These website terms are intended to operate
+                        subject to the applicable laws of Kenya,
+                        where relevant.
+                    </p>
+
+                    <p>
+                        Any disagreement relating to a project or
+                        service should first be addressed through
+                        good-faith communication between the parties.
+                    </p>
+
+                    <p>
+                        Where a dispute cannot be resolved through
+                        discussion, the parties may pursue the
+                        appropriate legal or dispute-resolution
+                        procedures available under applicable law.
+                    </p>
+
+                </section>
+
+                <!-- 13 -->
+                <section class="legal-section" id="contact">
+
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="section-number">13</div>
+                        <h2 class="mb-0">Contact and Legal Enquiries</h2>
+                    </div>
+
+                    <p>
+                        If you have questions about these terms,
+                        our services or the way we handle information,
+                        please contact the LakersTech team.
+                    </p>
+
+                    <div class="legal-contact">
+
+                        <h4 class="fw-bold mb-3">
+                            Need Clarification?
+                        </h4>
+
+                        <p>
+                            We welcome questions about our policies,
+                            service arrangements and project conditions.
+                        </p>
+
+                        <div class="mb-3">
+                            <i class="fa-solid fa-envelope me-2"
+                               style="color:#F5FF67;"></i>
+
+                            <a href="mailto:info@lakerstech.com"
+                               class="text-white small">
+                                info@lakerstech.com
+                            </a>
+                        </div>
+
+                        <div class="mb-4">
+                            <i class="fa-brands fa-whatsapp me-2"
+                               style="color:#F5FF67;"></i>
+
+                            <a href="https://wa.me/254705018954"
+                               class="text-white small">
+                                +254 705018954
+                            </a>
+                        </div>
+
+                        <a href="contact.html"
+                           class="btn btn-brand rounded-pill px-4 py-3">
+                            Contact LakersTech
+                            <i class="fa-solid fa-arrow-right ms-2"></i>
+                        </a>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="py-5">
+    <div class="container pb-4">
+
+        <div class="bottom-cta text-center">
+
+            <span class="hero-tag mb-3">
+                BUILT ON TRANSPARENCY
+            </span>
+
+            <h2 class="display-6 mt-3 mb-3">
+                Good Technology Starts With Trust.
+            </h2>
+
+            <p class="text-white-50 small mx-auto mb-4"
+               style="max-width:600px;line-height:1.9;">
+                Have a project in mind? Let's establish clear
+                expectations and build a solution that moves
+                your business forward.
+            </p>
+
+            <a href="contact.html"
+               class="btn btn-brand rounded-pill px-4 py-3">
+                Start a Conversation
+                <i class="fa-solid fa-arrow-right ms-2"></i>
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="text-white py-5">
+
+    <div class="container">
+
+        <div class="row gy-4 mb-4">
+
+            <div class="col-lg-6">
+
+                <a href="index.html"
+                   class="d-flex align-items-center gap-2 mb-3">
+
+                    <img src="image/logo2.jpg"
+                         alt="LakersTech Logo"
+                         style="width:38px;height:38px;object-fit:contain;"
+                         class="rounded-2">
+
+                    <span class="fw-bold fs-4 text-white">
+                        Lakers<span class="text-warning">Tech</span>
+                    </span>
+
+                </a>
+
+                <p class="footer-text" style="max-width:400px;">
+                    Tailored digital web platforms for Agriculture,
+                    Education, Real Estate, Healthcare, Retail and
+                    other industries. Technology built around your ambitions.
+                </p>
+
+            </div>
+
+            <div class="col-lg-3 col-6">
+
+                <h6 class="footer-heading">Quick Links</h6>
+
+                <a href="index.html" class="footer-link">Home</a>
+                <a href="abou1.html" class="footer-link">About Us</a>
+                <a href="contact.html" class="footer-link">Contact Us</a>
+                <a href="legal.html" class="footer-link">Legal & Terms</a>
+
+            </div>
+
+            <div class="col-lg-3 col-6">
+
+                <h6 class="footer-heading">Direct Contact</h6>
+
+                <a href="https://wa.me/254705018954"
+                   class="footer-link">
+                    <i class="fa-brands fa-whatsapp me-2"></i>
+                    +254 705018954
+                </a>
+
+                <a href="tel:+254705018954"
+                   class="footer-link">
+                    <i class="fa-solid fa-phone me-2"></i>
+                    +254 705018954
+                </a>
+
+                <a href="mailto:info@lakerstech.com"
+                   class="footer-link">
+                    <i class="fa-solid fa-envelope me-2"></i>
+                    info@lakerstech.com
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="border-top border-light border-opacity-25 pt-4 text-center">
+
+            <p class="footer-text mb-0">
+                &copy; 2026 LakersTech Technologies. All rights reserved.
+            </p>
+
+        </div>
+
+    </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/254700000000"
+   target="_blank"
+   class="floating-whatsapp"
+   aria-label="Contact LakersTech on WhatsApp">
+
+    <i class="fa-brands fa-whatsapp"></i>
+
+</a>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
